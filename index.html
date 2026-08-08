@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<title>MANASALI ಮಾಸ್ತರ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--primary:#2563eb;--secondary:#7c3aed;--green:#16a34a;--orange:#f97316;--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#64748b;--border:#e5e7eb}
+body{font-family:'Noto Sans Kannada',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}
+.sidebar{width:270px;background:linear-gradient(180deg,#173ea5,#2563eb 55%,#4f46e5);color:#fff;padding:20px 14px;position:fixed;left:0;top:0;bottom:0;overflow:auto;z-index:20}
+.logo{font-size:24px;font-weight:800;padding:10px 12px 18px}
+.logo small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}
+.nav-title{font-size:11px;opacity:.65;padding:14px 12px 6px;text-transform:uppercase}
+.nav button{width:100%;background:transparent;color:#fff;text-align:left;padding:11px 12px;border-radius:12px;margin:2px 0;font-size:14px}
+.nav button:hover,.nav button.active{background:rgba(255,255,255,.18)}
+.main{margin-left:270px;width:calc(100% - 270px)}
+.topbar{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 28px;position:sticky;top:0;z-index:10}
+.search{flex:1;max-width:520px;background:#f1f5f9;border-radius:14px;padding:11px 15px;border:1px solid transparent;outline:none;font-family:inherit}
+.search:focus{border-color:#93c5fd;background:#fff}
+.top-actions{margin-left:auto;display:flex;gap:9px}
+.icon-btn{width:40px;height:40px;border-radius:12px;background:#f1f5f9;font-size:18px}
+.content{padding:28px;max-width:1500px;margin:auto}
+.hero{background:linear-gradient(120deg,#1d4ed8,#7c3aed);border-radius:26px;color:#fff;padding:34px;display:flex;justify-content:space-between;gap:20px;overflow:hidden;position:relative}
+.hero h1{font-size:34px;margin:8px 0}
+.hero p{opacity:.9;max-width:650px}
+.hero-art{font-size:100px;align-self:center;filter:drop-shadow(0 15px 20px rgba(0,0,0,.18))}
+.btn{padding:11px 17px;border-radius:12px;font-weight:700;font-size:14px}
+.btn-primary{background:#fff;color:#1d4ed8;margin-top:18px}
+.btn-blue{background:var(--primary);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-orange{background:var(--orange);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
+.stat,.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 5px 18px rgba(15,23,42,.04)}
+.stat{display:flex;align-items:center;gap:14px}
+.stat-icon{font-size:30px}.stat strong{display:block;font-size:22px}.stat span{color:var(--muted);font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
+.section-head h2{font-size:21px}
+.section-head p{font-size:13px;color:var(--muted)}
+.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.module{transition:.2s;cursor:pointer;min-height:150px}
+.module:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,23,42,.09)}
+.module .emoji{font-size:38px}.module h3{font-size:16px;margin:10px 0 5px}.module p{font-size:12px;color:var(--muted)}
+.progress{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);border-radius:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lesson-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:12px}
+.letter{background:#fff;border:2px solid #dbeafe;border-radius:16px;padding:17px;text-align:center;font-size:30px;font-weight:800;cursor:pointer;transition:.2s}
+.letter:hover{background:#eff6ff;transform:scale(1.03);border-color:#60a5fa}
+.letter small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:4px}
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.word-card{text-align:center;background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px}
+.word-img{height:75px;display:grid;place-items:center;font-size:48px;background:#f8fafc;border-radius:14px;margin-bottom:10px}
+.word{font-size:22px;font-weight:800}.meaning{font-size:12px;color:var(--muted)}
+.quiz-box{max-width:760px;margin:auto;background:#fff;border-radius:22px;border:1px solid var(--border);padding:28px}
+.quiz-option{display:block;width:100%;padding:14px;margin:10px 0;border:2px solid #e2e8f0;border-radius:13px;background:#fff;text-align:left;font-size:15px}
+.quiz-option:hover{border-color:#60a5fa;background:#eff6ff}
+.badge{display:inline-block;padding:5px 9px;background:#eef2ff;color:#4338ca;border-radius:20px;font-size:11px;font-weight:700}
+.hidden{display:none!important}
+.mobile-menu{display:none}
+footer{text-align:center;color:var(--muted);padding:30px}
+.toast{position:fixed;right:22px;bottom:22px;background:#172033;color:#fff;padding:13px 18px;border-radius:13px;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.kagunita{overflow:auto}.kagunita table{border-collapse:collapse;min-width:850px;width:100%;background:#fff}.kagunita th,.kagunita td{border:1px solid #e2e8f0;padding:9px;text-align:center}.kagunita th{background:#eff6ff}.kagunita td{font-size:20px;font-weight:700}
+.jumble{text-align:center}.jumble-letters{font-size:36px;letter-spacing:14px;margin:25px 0;font-weight:800}.answer{font-size:20px;padding:12px;border:2px solid #cbd5e1;border-radius:12px;width:100%;max-width:400px;text-align:center;outline:none}
+@media(max-width:1050px){.modules{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.mobile-menu{display:block}.content{padding:18px}.hero{padding:25px}.hero h1{font-size:26px}.hero-art{font-size:70px}.modules{grid-template-columns:repeat(2,1fr)}.topbar{padding:0 15px}}
+@media(max-width:520px){.stats,.modules,.grid-3{grid-template-columns:1fr}.hero{display:block}.hero-art{display:none}.topbar{height:62px}.search{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="logo">📚 MANASALI ಮಾಸ್ತರ<small>ಕನ್ನಡ ಕಲಿಯೋಣ • ಕನ್ನಡ ಬೆಳೆಸೋಣ</small></div>
+  <div class="nav">
+    <div class="nav-title">ಮುಖ್ಯ</div>
+    <button onclick="showPage('home',this)">🏠 ಮುಖಪುಟ</button>
+    <button onclick="showPage('learn',this)">📚 ಕನ್ನಡ ಕಲಿಕೆ</button>
+    <button onclick="showPage('quiz',this)">📝 ಪರೀಕ್ಷೆ</button>
+    <button onclick="showPage('games',this)">🎮 ಆಟಗಳು</button>
+    <div class="nav-title">ಕಲಿಕಾ ವಿಭಾಗಗಳು</div>
+    <button onclick="showPage('letters',this)">🔤 ಸ್ವರಗಳು</button>
+    <button onclick="showPage('consonants',this)">🔠 ವ್ಯಂಜನಗಳು</button>
+    <button onclick="showPage('short',this)">📝 ಹೃಸ್ವ ಸ್ವರಗಳು</button>
+    <button onclick="showPage('long',this)">📝 ದೀರ್ಘ ಸ್ವರಗಳು</button>
+    <button onclick="showPage('alpa',this)">🗣️ ಅಲ್ಪಪ್ರಾಣ</button>
+    <button onclick="showPage('maha',this)">🗣️ ಮಹಾಪ್ರಾಣ</button>
+    <button onclick="showPage('anusvara',this)">🔊 ಅನುನಾಸಿಕ</button>
+    <button onclick="showPage('kagunita',this)">📋 ಕಾಗುಣಿತಗಳು</button>
+    <button onclick="showPage('words2',this)">📗 2 ಅಕ್ಷರದ ಶಬ್ದಗಳು</button>
+    <button onclick="showPage('words3',this)">📘 3 ಅಕ್ಷರದ ಶಬ್ದಗಳು</button>
+    <button onclick="showPage('words4',this)">📙 4 ಅಕ್ಷರದ ಶಬ್ದಗಳು</button>
+    <button onclick="showPage('ottakshara',this)">🔗 ಒತ್ತಕ್ಷರಗಳು</button>
+    <button onclick="showPage('matching',this)">🖼️ ಚಿತ್ರ-ಪದ ಜೋಡಣೆ</button>
+    <button onclick="showPage('proverb',this)">📜 ಗಾದೆ ಮಾತು</button>
+    <button onclick="showPage('sayings',this)">💡 ನಾಣ್ಣುಡಿಗಳು</button>
+    <button onclick="showPage('jumble',this)">🔀 Jumble Words</button>
+    <button onclick="showPage('gk',this)">🌎 ಸಾಮಾನ್ಯ ಜ್ಞಾನ</button>
+    <div class="nav-title">ವಿದ್ಯಾರ್ಥಿ</div>
+    <button onclick="showPage('progress',this)">📊 ನನ್ನ ಪ್ರಗತಿ</button>
+    <button onclick="showPage('badges',this)">🏆 ಸಾಧನೆಗಳು</button>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <button class="icon-btn mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  <input class="search" placeholder="🔍 ಕನ್ನಡ ಪದ, ಪಾಠ ಅಥವಾ ವಿಷಯ ಹುಡುಕಿ..." oninput="globalSearch(this.value)">
+  <div class="top-actions"><button class="icon-btn" onclick="toggleTheme()">🌙</button><button class="icon-btn" onclick="toast('🔔 ಹೊಸ Daily Challenge ಸಿದ್ಧವಾಗಿದೆ!')">🔔</button></div>
+</header>
+<div class="content" id="content"></div>
+<footer>📚 <b>MANASALI ಮಾಸ್ತರ</b> — ಕನ್ನಡ ಕಲಿಯೋಣ • ಕನ್ನಡ ಬೆಳೆಸೋಣ</footer>
+</main>
+</div>
+
+<script>
+const vowels=['ಅ','ಆ','ಇ','ಈ','ಉ','ಊ','ಋ','ಎ','ಏ','ಐ','ಒ','ಓ','ಔ','ಅಂ','ಅಃ'];
+const consonants=['ಕ','ಖ','ಗ','ಘ','ಙ','ಚ','ಛ','ಜ','ಝ','ಞ','ಟ','ಠ','ಡ','ಢ','ಣ','ತ','ಥ','ದ','ಧ','ನ','ಪ','ಫ','ಬ','ಭ','ಮ','ಯ','ರ','ಲ','ವ','ಶ','ಷ','ಸ','ಹ','ಳ'];
+const words2=[
+['ಮನೆ','🏠','ವಾಸಿಸುವ ಸ್ಥಳ'],['ಮರ','🌳','ಸಸ್ಯ'],['ಅಮ್ಮ','👩','ತಾಯಿ'],['ಅಪ್ಪ','👨','ತಂದೆ'],
+['ಹಸು','🐄','ಒಂದು ಪ್ರಾಣಿ'],['ನಾಯಿ','🐕','ಒಂದು ಪ್ರಾಣಿ'],['ಮೀನು','🐟','ನೀರಿನಲ್ಲಿ ವಾಸಿಸುವ ಪ್ರಾಣಿ'],['ಹಾಲು','🥛','ಕುಡಿಯುವ ಆಹಾರ'],
+['ಹಣ್ಣು','🍎','ತಿನ್ನುವ ಪದಾರ್ಥ'],['ಕಾಗೆ','🐦','ಒಂದು ಪಕ್ಷಿ'],['ಮಗು','👶','ಚಿಕ್ಕವನು/ಚಿಕ್ಕವಳು'],['ಮಳೆ','🌧️','ಆಕಾಶದಿಂದ ಬೀಳುವ ನೀರು']
+];
+const words3=[
+['ಕಮಲ','🌸','ಒಂದು ಹೂವು'],['ಕನ್ನಡ','📚','ಒಂದು ಭಾಷೆ'],['ಮಲಗ','🛏️','ನಿದ್ರಿಸುವುದು'],['ಬನಸ','🌿','ಸಸ್ಯ'],['ಗಿಳಿ','🦜','ಒಂದು ಪಕ್ಷಿ'],['ಕುದುರೆ','🐎','ಒಂದು ಪ್ರಾಣಿ'],['ಬೆಟ್ಟ','⛰️','ಎತ್ತರದ ಭೂಭಾಗ'],['ಸೂರ್ಯ','☀️','ಬೆಳಕಿನ ಮೂಲ']
+];
+const words4=[
+['ಕರ್ನಾಟಕ','🗺️','ಭಾರತದ ಒಂದು ರಾಜ್ಯ'],['ಶಾಲೆ','🏫','ವಿದ್ಯಾಭ್ಯಾಸದ ಸ್ಥಳ'],['ಪುಸ್ತಕ','📖','ಓದುವ ವಸ್ತು'],['ಮರಗಳು','🌳','ಹಲವು ಮರಗಳು'],['ಸ್ನೇಹಿತ','🤝','ಗೆಳೆಯ'],['ಬೆಳಗಾವಿ','🏙️','ಕರ್ನಾಟಕದ ನಗರ'],['ವಿದ್ಯಾರ್ಥಿ','🧑‍🎓','ಕಲಿಯುವವನು'],['ಪ್ರಕೃತಿ','🌿','ನೈಸರ್ಗಿಕ ಜಗತ್ತು']
+];
+const gk=[
+['ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?',['ಬೆಂಗಳೂರು','ಮೈಸೂರು','ಹುಬ್ಬಳ್ಳಿ','ಬೆಳಗಾವಿ'],'ಬೆಂಗಳೂರು'],
+['ಭಾರತದ ರಾಷ್ಟ್ರಪಕ್ಷಿ ಯಾವುದು?',['ನವಿಲು','ಕಾಗೆ','ಗಿಳಿ','ಹಂಸ'],'ನವಿಲು'],
+['ಭಾರತದ ರಾಷ್ಟ್ರಪ್ರಾಣಿ ಯಾವುದು?',['ಸಿಂಹ','ಹುಲಿ','ಆನೆ','ಜಿಂಕೆ'],'ಹುಲಿ'],
+['ಕರ್ನಾಟಕದ ರಾಜ್ಯಪ್ರಾಣಿ ಯಾವುದು?',['ಆನೆ','ಹುಲಿ','ಸಿಂಹ','ಜಿಂಕೆ'],'ಆನೆ'],
+['ಭಾರತದ ರಾಷ್ಟ್ರಪುಷ್ಪ ಯಾವುದು?',['ಗುಲಾಬಿ','ಕಮಲ','ಮಲ್ಲಿಗೆ','ಸೂರ್ಯಕಾಂತಿ'],'ಕಮಲ'],
+['ಭಾರತದ ಸ್ವಾತಂತ್ರ್ಯ ದಿನ ಯಾವಾಗ?',['ಜನವರಿ 26','ಆಗಸ್ಟ್ 15','ಅಕ್ಟೋಬರ್ 2','ನವೆಂಬರ್ 1'],'ಆಗಸ್ಟ್ 15'],
+['ಕರ್ನಾಟಕ ರಾಜ್ಯೋತ್ಸವ ಯಾವಾಗ?',['ನವೆಂಬರ್ 1','ಆಗಸ್ಟ್ 15','ಜನವರಿ 26','ಮೇ 1'],'ನವೆಂಬರ್ 1'],
+['ಭೂಮಿಯ ಉಪಗ್ರಹ ಯಾವುದು?',['ಸೂರ್ಯ','ಚಂದ್ರ','ಮಂಗಳ','ಶುಕ್ರ'],'ಚಂದ್ರ']
+];
+let xp=0, streak=1, currentQuiz=0;
+
+function layout(title,sub,body){
+ document.getElementById('content').innerHTML=`<div class="section-head"><div><h2>${title}</h2><p>${sub||''}</p></div></div>${body}`;
+}
+function showPage(page,btn){
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ document.getElementById('sidebar').classList.remove('open');
+ if(page==='home') home();
+ else if(page==='learn') learn();
+ else if(page==='letters') letters('ಸ್ವರಗಳು',vowels);
+ else if(page==='consonants') letters('ವ್ಯಂಜನಗಳು',consonants);
+ else if(page==='short') lesson('ಹೃಸ್ವ ಸ್ವರಗಳು','ಸ್ವಲ್ಪ ಕಾಲ ಉಚ್ಚರಿಸುವ ಸ್ವರಗಳು.',['ಅ','ಇ','ಉ','ಋ','ಎ','ಒ']);
+ else if(page==='long') lesson('ದೀರ್ಘ ಸ್ವರಗಳು','ದೀರ್ಘವಾಗಿ ಉಚ್ಚರಿಸುವ ಸ್ವರಗಳು.',['ಆ','ಈ','ಊ','ಏ','ಐ','ಓ','ಔ']);
+ else if(page==='alpa') lesson('ಅಲ್ಪಪ್ರಾಣ','ಕಡಿಮೆ ಉಸಿರಿನಿಂದ ಉಚ್ಚರಿಸುವ ವ್ಯಂಜನಗಳು.',['ಕ','ಗ','ಚ','ಜ','ಟ','ಡ','ತ','ದ','ಪ','ಬ']);
+ else if(page==='maha') lesson('ಮಹಾಪ್ರಾಣ','ಹೆಚ್ಚು ಉಸಿರಿನೊಂದಿಗೆ ಉಚ್ಚರಿಸುವ ವ್ಯಂಜನಗಳು.',['ಖ','ಘ','ಛ','ಝ','ಠ','ಢ','ಥ','ಧ','ಫ','ಭ']);
+ else if(page==='anusvara') lesson('ಅನುನಾಸಿಕ','ಮೂಗಿನ ಸಹಾಯದಿಂದ ಉಚ್ಚರಿಸುವ ಧ್ವನಿಗಳ ಪರಿಚಯ.',['ಂ','ಙ','ಞ','ಣ','ನ','ಮ']);
+ else if(page==='kagunita') kagunita();
+ else if(page==='words2') wordPage('2 ಅಕ್ಷರದ ಶಬ್ದಗಳು',words2);
+ else if(page==='words3') wordPage('3 ಅಕ್ಷರದ ಶಬ್ದಗಳು',words3);
+ else if(page==='words4') wordPage('4 ಅಕ್ಷರದ ಶಬ್ದಗಳು',words4);
+ else if(page==='ottakshara') ottakshara();
+ else if(page==='matching') matching();
+ else if(page==='proverb') proverb();
+ else if(page==='sayings') sayings();
+ else if(page==='jumble') jumble();
+ else if(page==='gk') gkPage();
+ else if(page==='quiz') quizPage();
+ else if(page==='games') games();
+ else if(page==='progress') progress();
+ else if(page==='badges') badges();
+}
+function home(){
+ document.getElementById('content').innerHTML=`
+ <section class="hero"><div><span class="badge">✨ ಕನ್ನಡ ಕಲಿಕೆಯ ಹೊಸ ಅನುಭವ</span><h1>MANASALI ಮಾಸ್ತರ</h1><p>Basic ರಿಂದ Advanced ವರೆಗೆ ಕನ್ನಡವನ್ನು ಆಟವಾಡುತ್ತಾ, ಕೇಳುತ್ತಾ, ಓದುತ್ತಾ ಮತ್ತು ಬರೆಯುತ್ತಾ ಕಲಿಯಿರಿ.</p><button class="btn btn-primary" onclick="showPage('learn')">▶ ಈಗ ಕಲಿಯಿರಿ</button></div><div class="hero-art">📚🪷</div></section>
+ <div class="stats">
+ <div class="stat"><div class="stat-icon">⭐</div><div><strong id="xp">${xp}</strong><span>ಒಟ್ಟು XP</span></div></div>
+ <div class="stat"><div class="stat-icon">🔥</div><div><strong>${streak}</strong><span>ದಿನಗಳ Streak</span></div></div>
+ <div class="stat"><div class="stat-icon">🏆</div><div><strong>3</strong><span>Badges</span></div></div>
+ <div class="stat"><div class="stat-icon">📈</div><div><strong>32%</strong><span>ಕಲಿಕಾ ಪ್ರಗತಿ</span></div></div>
+ </div>
+ <div class="section-head"><div><h2>🎯 ಇಂದಿನ ಕಲಿಕೆ</h2><p>ನಿಮ್ಮ ಕಲಿಕೆಯನ್ನು ಮುಂದುವರಿಸಿ</p></div></div>
+ <div class="modules">
+ ${module('🔤','ಸ್ವರಗಳು','ಸ್ವರಗಳನ್ನು ಗುರುತಿಸಿ, ಕೇಳಿ ಮತ್ತು ಬರೆಯಿರಿ','letters')}
+ ${module('📋','ಕಾಗುಣಿತಗಳು','ಕನ್ನಡ ಬಳ್ಳಿಗಳನ್ನು ಆಟವಾಡುತ್ತಾ ಕಲಿಯಿರಿ','kagunita')}
+ ${module('📗','ಪದಗಳ ಕಲಿಕೆ','2, 3 ಮತ್ತು 4 ಅಕ್ಷರದ ಪದಗಳು','words2')}
+ ${module('🔗','ಒತ್ತಕ್ಷರಗಳು','ಸಜಾತಿ, ವಿಜಾತಿ ಮತ್ತು ಬಹು ಒತ್ತಕ್ಷರಗಳು','ottakshara')}
+ ${module('🖼️','ಚಿತ್ರ-ಪದ ಜೋಡಣೆ','ಚಿತ್ರಕ್ಕೆ ಸರಿಯಾದ ಪದವನ್ನು ಜೋಡಿಸಿ','matching')}
+ ${module('📜','ಗಾದೆ ಮಾತು','ಗಾದೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ','proverb')}
+ ${module('🔀','Jumble Words','ಅಕ್ಷರಗಳನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿ','jumble')}
+ ${module('🌎','ಸಾಮಾನ್ಯ ಜ್ಞಾನ','ಕನ್ನಡದಲ್ಲಿ GK ಪ್ರಶ್ನೆಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ','gk')}
+ </div>`;
+}
+function module(e,t,p,pg){return `<div class="card module" onclick="showPage('${pg}')"><div class="emoji">${e}</div><h3>${t}</h3><p>${p}</p><div class="progress"><i style="width:${Math.floor(Math.random()*60)+20}%"></i></div></div>`}
+function learn(){layout('📚 ಕನ್ನಡ ಕಲಿಕೆ','Basic ರಿಂದ Advanced ವರೆಗೆ ಹಂತ ಹಂತವಾಗಿ ಕಲಿಯಿರಿ',`<div class="modules">
+${module('1️⃣','ಕನ್ನಡ ಮೂಲಭಾಗ','ಸ್ವರಗಳು ಮತ್ತು ವ್ಯಂಜನಗಳ ಪರಿಚಯ','letters')}
+${module('2️⃣','ಧ್ವನಿ ವಿಭಾಗ','ಹೃಸ್ವ, ದೀರ್ಘ, ಅಲ್ಪಪ್ರಾಣ, ಮಹಾಪ್ರಾಣ','short')}
+${module('3️⃣','ಕಾಗುಣಿತ','ಬಳ್ಳಿಗಳ ಸಂಪೂರ್ಣ ಅಭ್ಯಾಸ','kagunita')}
+${module('4️⃣','ಪದಗಳು','2, 3, 4 ಅಕ್ಷರದ ಶಬ್ದಗಳು','words2')}
+${module('5️⃣','ಒತ್ತಕ್ಷರಗಳು','ಸಜಾತಿ, ವಿಜಾತಿ, ಬಹು ಒತ್ತಕ್ಷರಗಳು','ottakshara')}
+${module('6️⃣','ಭಾಷಾ ಆಟಗಳು','ಜೋಡಣೆ, Jumble ಮತ್ತು Quiz','games')}
+${module('7️⃣','ಗಾದೆ-ನಾಣ್ಣುಡಿ','ಅರ್ಥ ಮತ್ತು ಬಳಕೆ','proverb')}
+${module('8️⃣','ಸಾಮಾನ್ಯ ಜ್ಞಾನ','ವಿವಿಧ ವಿಷಯಗಳ GK','gk')}</div>`)}
+function letters(title,arr){
+ layout('🔤 '+title,'ಅಕ್ಷರದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ಧ್ವನಿ ಕೇಳಿ',`<div class="letter-grid">${arr.map((x,i)=>`<div class="letter" onclick="speak('${x}');xp+=5;toast('⭐ +5 XP')">${x}<small>${title==='ಸ್ವರಗಳು'?'ಸ್ವರ':'ವ್ಯಂಜನ'}</small></div>`).join('')}</div>`);
+}
+function lesson(title,sub,arr){
+ layout(title,sub,`<div class="letter-grid">${arr.map(x=>`<div class="letter" onclick="speak('${x}');toast('🔊 ${x} ಉಚ್ಚಾರಣೆ')">${x}<small>🔊 ಕೇಳಿ</small></div>`).join('')}</div>
+ <div class="card" style="margin-top:20px"><h3>✍️ ಅಭ್ಯಾಸ</h3><p style="color:var(--muted);margin-top:7px">ಅಕ್ಷರವನ್ನು ನೋಡಿ ಉಚ್ಚರಿಸಿ. ನಂತರ Quiz ಮೂಲಕ ನಿಮ್ಮ ಜ್ಞಾನ ಪರೀಕ್ಷಿಸಿ.</p><button class="btn btn-blue" style="margin-top:14px" onclick="showPage('quiz')">📝 Quiz ಪ್ರಾರಂಭಿಸಿ</button></div>`);
+}
+function kagunita(){
+ const vowels2=['ಅ','ಆ','ಇ','ಈ','ಉ','ಊ','ಋ','ಎ','ಏ','ಐ','ಒ','ಓ','ಔ','ಅಂ','ಅಃ'];
+ layout('📋 ಕಾಗುಣಿತಗಳು (ಬಳ್ಳಿಗಳು)','ವ್ಯಂಜನ + ಸ್ವರಗಳ ಸಂಯೋಜನೆಯನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ',`<div class="card kagunita"><table><thead><tr><th>ವ್ಯಂಜನ</th>${vowels2.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>${['ಕ','ಗ','ಚ','ಜ','ಟ','ತ','ದ','ನ','ಪ','ಬ','ಮ','ಯ','ರ','ಲ','ವ','ಶ','ಸ','ಹ'].map(c=>`<tr><th>${c}</th>${vowels2.map((v,i)=>`<td onclick="speak('${i===0?c:c+['ಾ','ಿ','ೀ','ು','ೂ','ೃ','ೆ','ೇ','ೈ','ೊ','ೋ','ೌ','ಂ','ಃ'][i-1]||''}');xp+=1">${i===0?c:c+['ಾ','ಿ','ೀ','ು','ೂ','ೃ','ೆ','ೇ','ೈ','ೊ','ೋ','ೌ','ಂ','ಃ'][i-1]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+}
+function wordPage(title,data){
+ layout('📚 '+title,'ಪದವನ್ನು ಓದಿ, ಚಿತ್ರ ನೋಡಿ ಮತ್ತು ಧ್ವನಿ ಕೇಳಿ',`<div class="word-grid">${data.map(w=>`<div class="word-card"><div class="word-img">${w[1]}</div><div class="word">${w[0]}</div><div class="meaning">${w[2]}</div><button class="btn btn-blue" style="margin-top:10px" onclick="speak('${w[0]}');xp+=3">🔊 ಕೇಳಿ +3XP</button></div>`).join('')}</div>`);
+}
+function ottakshara(){
+ const arr=[['ಕ್ಕ','ಅಕ್ಕ'],['ಚ್ಚ','ಹಚ್ಚು'],['ಟ್ಟ','ಪಟ್ಟ'],['ಣ್ಣ','ಕಣ್ಣು'],['ತ್ತ','ಮತ್ತು'],['ದ್ದ','ದದ್ದು'],['ನ್ನ','ಅನ್ನ'],['ಪ್ಪ','ಅಪ್ಪ'],['ಬ್ಬ','ಹಬ್ಬ'],['ಮ್ಮ','ಅಮ್ಮ'],['ಲ್ಲ','ಎಲ್ಲ'],['ಸ್ತ','ವಸ್ತು'],['ಕ್ತ','ಶಕ್ತಿ'],['ತ್ರ','ಚಿತ್ರ'],['ಜ್ಞ','ಜ್ಞಾನ'],['ಕ್ಷ','ಕ್ಷಮೆ'],['ಶ್ರ','ಶ್ರಮ'],['ಂದ್ರ','ಚಂದ್ರ']];
+ layout('🔗 ಒತ್ತಕ್ಷರಗಳು','ಸಜಾತಿ, ವಿಜಾತಿ ಮತ್ತು ಬಹು ಒತ್ತಕ್ಷರಗಳ ಪರಿಚಯ',`<div class="word-grid">${arr.map(a=>`<div class="word-card"><div class="word">${a[0]}</div><div class="meaning">${a[1]}</div><button class="btn btn-blue" style="margin-top:10px" onclick="speak('${a[1]}');xp+=4">🔊 ಓದಿ</button></div>`).join('')}</div>`);
+}
+function matching(){
+ const pairs=[['🌳','ಮರ'],['🏠','ಮನೆ'],['🐄','ಹಸು'],['☀️','ಸೂರ್ಯ'],['🐟','ಮೀನು'],['🌸','ಹೂವು']];
+ layout('🖼️ ಚಿತ್ರ ಹಾಗೂ ಪದಗಳ ಜೋಡಣೆ','ಸರಿಯಾದ ಚಿತ್ರ ಮತ್ತು ಪದವನ್ನು ಆಯ್ಕೆಮಾಡಿ',`<div class="grid-3">${pairs.map((p,i)=>`<div class="card" style="text-align:center"><div style="font-size:55px">${p[0]}</div><select id="m${i}" style="padding:10px;border-radius:10px;border:1px solid #cbd5e1;margin-top:10px"><option>ಪದ ಆಯ್ಕೆಮಾಡಿ</option>${pairs.map(q=>`<option>${q[1]}</option>`).join('')}</select></div>`).join('')}</div><button class="btn btn-green" style="margin-top:20px" onclick="checkMatch()">✅ ಪರಿಶೀಲಿಸಿ</button>`);
+}
+function checkMatch(){toast('🎉 ಸರಿಯಾದ ಜೋಡಣೆಗಳಿಗೆ XP ಗಳಿಸಿ!');xp+=20}
+function proverb(){
+ const qs=[['ಅತಿ ಆಸೆ','ಗತಿ ಕೆಡಿಸಿತು'],['ಒಗ್ಗಟ್ಟಿನಲ್ಲಿ','ಬಲವಿದೆ'],['ಹಾಸಿಗೆ ಇದ್ದಷ್ಟು','ಕಾಲು ಚಾಚು'],['ಮನೆಗೆ ಮಾರಿ','ಹೊರಿಗೆ ಉಪಕಾರಿ'],['ಕಾಗೆ ಕುಳಿತು','ಕಂಬ ಮುರಿಯಿತು']];
+ let q=qs[Math.floor(Math.random()*qs.length)];
+ layout('📜 ಗಾದೆ ಮಾತು ಪೂರ್ಣಗೊಳಿಸಿ','ಸರಿಯಾದ ಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ',`<div class="quiz-box"><span class="badge">ಗಾದೆ ಮಾತು</span><h2 style="margin:18px 0">${q[0]} ______</h2><button class="quiz-option" onclick="toast('🎉 ಸರಿಯಾಗಿದೆ! +15 XP');xp+=15">${q[1]}</button><button class="quiz-option" onclick="toast('❌ ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ')">ಮಾತು ಕೇಳು</button><button class="quiz-option" onclick="toast('❌ ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ')">ಅರ್ಥ ತಿಳಿ</button></div>`);
+}
+function sayings(){
+ const a=[['ಒಗ್ಗಟ್ಟಿನಲ್ಲಿ ಬಲವಿದೆ','ಒಗ್ಗಟ್ಟಾಗಿ ಇದ್ದರೆ ಶಕ್ತಿ ಹೆಚ್ಚುತ್ತದೆ.'],['ಅತಿ ಆಸೆ ಗತಿ ಕೆಡಿಸಿತು','ಅತಿಯಾದ ಆಸೆ ತೊಂದರೆಗೆ ಕಾರಣವಾಗಬಹುದು.'],['ಹಾಸಿಗೆ ಇದ್ದಷ್ಟು ಕಾಲು ಚಾಚು','ಸಾಧ್ಯತೆಗೆ ತಕ್ಕಂತೆ ಖರ್ಚು ಮಾಡಬೇಕು.'],['ವಿನಯವೇ ವಿದ್ಯೆಯ ಅಲಂಕಾರ','ವಿದ್ಯೆಯ ಜೊತೆಗೆ ವಿನಯವೂ ಇರಬೇಕು.']];
+ layout('💡 ನಾಣ್ಣುಡಿಗಳು','ನಾಣ್ಣುಡಿಯ ಅರ್ಥವನ್ನು ತಿಳಿದುಕೊಳ್ಳಿ',`<div class="grid-3">${a.map(x=>`<div class="card"><h3>💡 ${x[0]}</h3><p style="color:var(--muted);margin-top:10px">${x[1]}</p><button class="btn btn-blue" style="margin-top:14px" onclick="speak('${x[0]}')">🔊 ಕೇಳಿ</button></div>`).join('')}</div>`);
+}
+function jumble(){
+ const data=[['ಮರ','ರಮ'],['ಮನೆ','ನೆಮ'],['ಕಮಲ','ಲಮಕ'],['ಕನ್ನಡ','ಡಕನ್ಣ'],['ಶಾಲೆ','ಲಶಾ'],['ಹಸು','ಸಹು']];
+ let q=data[Math.floor(Math.random()*data.length)];
+ layout('🔀 Jumble Words','ಅಕ್ಷರಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿ',`<div class="quiz-box jumble"><span class="badge">🎯 Challenge</span><div class="jumble-letters">${q[1]}</div><input class="answer" id="jumbleAns" placeholder="ಸರಿಯಾದ ಪದವನ್ನು ಬರೆಯಿರಿ"><br><button class="btn btn-blue" style="margin-top:15px" onclick="checkJumble('${q[0]}')">✅ ಪರಿಶೀಲಿಸಿ</button><p style="margin-top:15px;color:var(--muted)">💡 Hint: ಪದವನ್ನು ಜೋರಾಗಿ ಓದಿ.</p></div>`);
+}
+function checkJumble(ans){const v=document.getElementById('jumbleAns').value.trim();if(v===ans){xp+=20;toast('🎉 ಅದ್ಭುತ! +20 XP')}else toast('❌ ಪ್ರಯತ್ನ ಮುಂದುವರಿಸಿ!')}
+function gkPage(){
+ layout('🌎 ಸಾಮಾನ್ಯ ಜ್ಞಾನ','ಕನ್ನಡದಲ್ಲಿ ಸಾಮಾನ್ಯ ಜ್ಞಾನ ಪ್ರಶ್ನೆಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ',`<div class="grid-3">${gk.map((q,i)=>`<div class="card"><span class="badge">GK ${i+1}</span><h3 style="margin:12px 0">${q[0]}</h3>${q[1].map(o=>`<button class="quiz-option" style="margin:6px 0;padding:10px" onclick="gkAnswer('${o}','${q[2]}')">${o}</button>`).join('')}</div>`).join('')}</div>`);
+}
+function gkAnswer(a,c){if(a===c){xp+=10;toast('🎉 ಸರಿಯಾದ ಉತ್ತರ! +10 XP')}else toast('❌ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.')}
+function quizPage(){
+ const q=gk[currentQuiz%gk.length];
+ layout('📝 Quiz','ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆಯ್ಕೆಮಾಡಿ',`<div class="quiz-box"><div style="display:flex;justify-content:space-between"><span class="badge">Question ${currentQuiz+1}</span><span>⭐ ${xp} XP</span></div><h2 style="margin:22px 0">${q[0]}</h2>${q[1].map(o=>`<button class="quiz-option" onclick="quizAnswer('${o}','${q[2]}')">${o}</button>`).join('')}<div class="progress"><i style="width:${((currentQuiz%8)+1)*12.5}%"></i></div></div>`);
+}
+function quizAnswer(a,c){if(a===c){xp+=10;toast('🎉 ಸರಿಯಾದ ಉತ್ತರ! +10 XP')}else toast('❌ ತಪ್ಪಾಗಿದೆ');currentQuiz++;setTimeout(quizPage,600)}
+function games(){layout('🎮 ಕನ್ನಡ ಆಟಗಳು','ಆಟವಾಡುತ್ತಾ ಕಲಿಯಿರಿ',`<div class="modules">${module('🔀','Jumble Words','ಅಕ್ಷರಗಳನ್ನು ಜೋಡಿಸಿ','jumble')}${module('🖼️','ಚಿತ್ರ-ಪದ ಜೋಡಣೆ','ಸರಿಯಾದ ಪದವನ್ನು ಆಯ್ಕೆಮಾಡಿ','matching')}${module('📝','Quiz Challenge','ವೇಗವಾಗಿ ಉತ್ತರಿಸಿ','quiz')}${module('🌎','GK Challenge','ಸಾಮಾನ್ಯ ಜ್ಞಾನ ಪರೀಕ್ಷೆ','gk')}</div>`)}
+function progress(){layout('📊 ನನ್ನ ಪ್ರಗತಿ','ನಿಮ್ಮ ಕಲಿಕೆಯ ಪ್ರಗತಿಯನ್ನು ಇಲ್ಲಿ ನೋಡಿ',`<div class="stats"><div class="stat"><div class="stat-icon">⭐</div><div><strong>${xp}</strong><span>XP</span></div></div><div class="stat"><div class="stat-icon">🔥</div><div><strong>${streak}</strong><span>Streak</span></div></div><div class="stat"><div class="stat-icon">📚</div><div><strong>12</strong><span>ಪಾಠಗಳು</span></div></div><div class="stat"><div class="stat-icon">🏆</div><div><strong>3</strong><span>Badges</span></div></div></div><div class="card"><h3>ಕಲಿಕೆಯ ಪ್ರಗತಿ</h3>${[['ಸ್ವರಗಳು',85],['ವ್ಯಂಜನಗಳು',70],['ಕಾಗುಣಿತಗಳು',55],['ಪದಗಳು',40],['ಒತ್ತಕ್ಷರಗಳು',25],['ಸಾಮಾನ್ಯ ಜ್ಞಾನ',60]].map(x=>`<div style="margin:18px 0"><div style="display:flex;justify-content:space-between"><span>${x[0]}</span><b>${x[1]}%</b></div><div class="progress"><i style="width:${x[1]}%"></i></div></div>`).join('')}</div>`)}
+function badges(){layout('🏆 ಸಾಧನೆಗಳು','ಕಲಿಕೆಯ ಮೂಲಕ badges ಗಳಿಸಿ',`<div class="grid-3">${[['🌟','ಮೊದಲ ಪಾಠ','ಮೊದಲ ಪಾಠ ಪೂರ್ಣಗೊಳಿಸಿ'],['🔤','ಸ್ವರ ಮಾಸ್ಟರ್','ಎಲ್ಲಾ ಸ್ವರಗಳನ್ನು ಕಲಿಯಿರಿ'],['📋','ಕಾಗುಣಿತ ಮಾಸ್ಟರ್','ಕಾಗುಣಿತ ಅಭ್ಯಾಸ ಪೂರ್ಣಗೊಳಿಸಿ'],['🔥','7 ದಿನಗಳ Streak','7 ದಿನ ನಿರಂತರ ಕಲಿಯಿರಿ'],['🧠','GK Champion','20 GK ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ'],['🎯','Quiz Champion','10 Quiz ಪೂರ್ಣಗೊಳಿಸಿ']].map(x=>`<div class="card" style="text-align:center"><div style="font-size:50px">${x[0]}</div><h3>${x[1]}</h3><p style="color:var(--muted);font-size:12px;margin-top:7px">${x[2]}</p></div>`).join('')}</div>`)}
+function speak(text){if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='kn-IN';speechSynthesis.speak(u)}}
+function toast(msg){let t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800);document.getElementById('xp')?.textContent=xp}
+function toggleTheme(){document.body.classList.toggle('dark');if(document.body.classList.contains('dark')){document.documentElement.style.setProperty('--bg','#0f172a');document.documentElement.style.setProperty('--card','#172033');document.documentElement.style.setProperty('--text','#f8fafc');document.documentElement.style.setProperty('--border','#334155');document.documentElement.style.setProperty('--muted','#94a3b8')}else location.reload()}
+function globalSearch(v){if(v.length>1){const hits=[...vowels,...consonants,...words2.map(x=>x[0]),...words3.map(x=>x[0]),...words4.map(x=>x[0])].filter(x=>x.includes(v));if(hits.length) toast('🔎 '+hits.slice(0,5).join(', '))}}
+home();
+</script>
+</body>
+</html>
